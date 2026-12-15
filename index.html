@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIX S5 Studio — Temporary RAM Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="lumix-badge" aria-hidden="true">
+          <span class="lumix-rec-dot"></span>
+        </span>
+        <div>
+          <h1 class="brand-title">LUMIX <span>S5</span> STUDIO</h1>
+          <p class="brand-sub">DC-S5 / DC-S5D · FW 2.9 · Temporary RAM Console</p>
+        </div>
+      </div>
+
+      <div class="header-pills">
+        <span class="safety-pill" title="All flash-write code is excluded from this interface">RAM-Only · Zero Flash Writes</span>
+        <span id="statusPill" class="status-pill">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Not connected</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="browserWarn" class="banner warn hidden">
+      <div class="banner-text">
+        <strong>WebUSB requires Chrome or Edge.</strong> Open this file in Chrome or Edge over USB-C to connect to your camera.
+      </div>
+    </div>
+
+    <div id="cameraBanner" class="banner hidden">
+      <div id="cameraBannerText" class="banner-text"></div>
+      <div class="btn-row">
+        <button id="btnBannerReconnect" class="btn-secondary" type="button">Recheck camera</button>
+      </div>
+    </div>
+
+    <!-- Interactive Lumix S5 Camera Rig + Connection Deck -->
+    <section class="hero-stage" id="heroStage">
+      <div class="camera-rig">
+        <div id="cameraFrameWrap" class="camera-frame-wrap highlight-service">
+          <svg class="camera-svg" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Panasonic Lumix DC-S5 rear and top view">
+            <defs>
+              <linearGradient id="s5BodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#262A31"/>
+                <stop offset="14%" stop-color="#1A1D22"/>
+                <stop offset="100%" stop-color="#111316"/>
+              </linearGradient>
+              <linearGradient id="s5TopGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2E333B"/>
+                <stop offset="100%" stop-color="#1B1E24"/>
+              </linearGradient>
+              <linearGradient id="s5GripGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#14161A"/>
+                <stop offset="65%" stop-color="#1E2228"/>
+                <stop offset="100%" stop-color="#101215"/>
+              </linearGradient>
+              <linearGradient id="dialMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3B414B"/>
+                <stop offset="100%" stop-color="#1B1E24"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Top-left Drive Mode Dial (Single Shot = S) -->
+            <g class="svc-group">
+              <rect x="64" y="42" width="66" height="22" rx="4" fill="url(#dialMetal)" stroke="#484F5B" stroke-width="1.2" class="svc-target"/>
+              <path d="M74 42 v22 M84 42 v22 M94 42 v22 M104 42 v22 M114 42 v22 M122 42 v22" stroke="#181B20" stroke-width="1.2"/>
+              <circle cx="97" cy="39" r="3" fill="#E60012"/>
+              <text x="97" y="32" text-anchor="middle" fill="#D5D9E0" font-family="ui-monospace, monospace" font-size="9" font-weight="700">DRIVE · S</text>
+            </g>
+
+            <!-- Top-right Mode Dial + Shutter + Lumix Red REC Button -->
+            <rect x="372" y="40" width="76" height="24" rx="4" fill="url(#dialMetal)" stroke="#484F5B" stroke-width="1.2"/>
+            <path d="M382 40 v24 M392 40 v24 M402 40 v24 M412 40 v24 M422 40 v24 M432 40 v24 M440 40 v24" stroke="#181B20" stroke-width="1.2"/>
+            <text x="410" y="32" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="8.5">M · C1 · C2 · C3</text>
+
+            <!-- Rear & Front Dials + Shutter + Signature Red REC -->
+            <rect x="462" y="48" width="54" height="14" rx="3" fill="#2B3038" stroke="#484F5B" stroke-width="1"/>
+            <circle cx="468" cy="52" r="8" fill="#1E2228" stroke="#525A66" stroke-width="1.4"/>
+            <!-- Lumix Signature Red Record Button -->
+            <circle cx="496" cy="54" r="7.5" fill="#E60012" stroke="#FF4D5A" stroke-width="1.2"/>
+            <circle cx="496" cy="54" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+
+            <!-- Main Camera Chassis -->
+            <path d="M46 66 H196 L216 36 H344 L364 66 H514 C527 66 536 75 536 88 V304 C536 317 527 326 514 326 H46 C33 326 24 317 24 304 V88 C24 75 33 66 46 66 Z" fill="url(#s5BodyGrad)" stroke="#3A404B" stroke-width="1.8"/>
+
+            <!-- Top Deck Shoulder & Hot Shoe -->
+            <path d="M218 39 H342 L356 66 H204 Z" fill="url(#s5TopGrad)" stroke="#353B45" stroke-width="1"/>
+            <rect x="252" y="29" width="56" height="10" rx="2" fill="#2A2F37" stroke="#565E6B" stroke-width="1"/>
+            <text x="280" y="55" text-anchor="middle" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2">LUMIX</text>
+
+            <!-- EVF Eyecup -->
+            <rect x="234" y="64" width="92" height="50" rx="14" fill="#101215" stroke="#363C46" stroke-width="1.6"/>
+            <rect x="248" y="73" width="64" height="32" rx="7" fill="#07080A" stroke="#282D35" stroke-width="1.2"/>
+            <ellipse cx="280" cy="89" rx="16" ry="9" fill="#121822" stroke="#2D3748" stroke-width="1"/>
+            <circle cx="284" cy="87" r="3" fill="#E60012" opacity="0.5"/>
+
+            <!-- Left Rear Controls: Playback button (Service Mode target) & LVF -->
+            <rect x="42" y="84" width="38" height="22" rx="4" fill="#1D2127" stroke="#484F5B" stroke-width="1.3" class="svc-target"/>
+            <polygon points="57,90 57,100 66,95" fill="#E5E7EB"/>
+            <text x="61" y="118" text-anchor="middle" fill="#8E97A3" font-family="ui-monospace, monospace" font-size="7.5">PLAYBACK</text>
+
+            <rect x="136" y="84" width="38" height="20" rx="4" fill="#1D2127" stroke="#3B414B" stroke-width="1.1"/>
+            <text x="155" y="97" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="8">LVF</text>
+
+            <!-- Red Accent Trim Line (Lumix styling) -->
+            <rect x="34" y="138" width="4" height="150" rx="2" fill="#E60012" opacity="0.85"/>
+            <text x="68" y="302" text-anchor="middle" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">DC-S5</text>
+
+            <!-- Articulating Rear LCD Bezel -->
+            <rect x="96" y="116" width="302" height="198" rx="7" fill="#0E1013" stroke="#373D47" stroke-width="1.6"/>
+            <rect x="105" y="125" width="284" height="180" rx="3" fill="#060709" stroke="#232830" stroke-width="1"/>
+
+            <!-- Right Rear Thumb Grip & Buttons -->
+            <path d="M412 114 H518 C525 114 530 120 530 128 V296 C530 304 525 310 518 310 H412 Z" fill="url(#s5GripGrad)" stroke="#2F353F" stroke-width="1.2"/>
+
+            <!-- AF ON Button (Service Mode target) -->
+            <rect x="418" y="82" width="46" height="24" rx="12" fill="#1F242B" stroke="#4D5562" stroke-width="1.4" class="svc-target"/>
+            <text x="441" y="97" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">AF ON</text>
+
+            <!-- AF/MF Switch + Joystick -->
+            <circle cx="496" cy="96" r="14" fill="#1A1E24" stroke="#454D59" stroke-width="1.2"/>
+            <circle cx="496" cy="96" r="5.5" fill="#2E343E"/>
+            <circle cx="436" cy="144" r="12" fill="#20242B" stroke="#444C58" stroke-width="1.2"/>
+            <circle cx="436" cy="144" r="5" fill="#13161A"/>
+
+            <!-- Q Button & Control Wheel -->
+            <circle cx="492" cy="146" r="11" fill="#1D2127" stroke="#404754" stroke-width="1.1"/>
+            <text x="492" y="149" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Q</text>
+
+            <circle cx="464" cy="212" r="34" fill="#191C22" stroke="#464E5B" stroke-width="1.5"/>
+            <circle cx="464" cy="212" r="15" fill="#222730" stroke="#3D4450" stroke-width="1.2"/>
+            <text x="464" y="214.5" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="7.5">MENU</text>
+
+            <!-- DISP & Trash -->
+            <circle cx="430" cy="274" r="11" fill="#1D2127" stroke="#404754" stroke-width="1.1"/>
+            <text x="430" y="277" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="7">DISP</text>
+            <circle cx="496" cy="274" r="11" fill="#1D2127" stroke="#404754" stroke-width="1.1"/>
+            <text x="496" y="277" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="7.5">DEL</text>
+          </svg>
+
+          <!-- Live Rear LCD Simulation -->
+          <div class="lcd-screen" aria-live="polite">
+            <div class="lcd-bg-grid"></div>
+            <div class="lcd-crop-mask">
+              <div id="lcdSensorBox" class="lcd-sensor-box" style="width: 88%; height: 82%;">
+                <div class="lcd-center-label">
+                  <span id="lcdModeBig">6K OPEN GATE</span>
+                  <small id="lcdDimsSmall">5952×3968 · 3:2 · 1.0× data/px</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="lcd-bar-top">
+              <span id="lcdTagRec" class="lcd-tag red">RAM</span>
+              <span id="lcdTagFmt" class="lcd-tag">6K 24.00p 200M</span>
+              <span id="lcdTagNr" class="lcd-tag">STD</span>
+            </div>
+
+            <div class="lcd-bar-bot">
+              <span id="lcdTagScope" class="lcd-tag">+CS6K 24p</span>
+              <span id="lcdTagAna" class="lcd-tag">1.65× / 1.25×</span>
+              <span class="lcd-tag green">∞ REC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-caption">
+          <span>Live Rear LCD Preview — updates as you pick modes below</span>
+          <button id="btnHighlightSvc" class="btn-ghost" type="button">Hide button highlights</button>
+        </div>
+      </div>
+
+      <!-- Hero Right: Direct Connection & Service Mode Guide -->
+      <div class="hero-connect">
+        <div>
+          <h2 class="hero-headline">Zero-risk Temporary Unlock for Lumix S5</h2>
+          <p class="hero-lead">All patches run strictly in volatile camera RAM. Unplug and remove the battery for 5 seconds anytime to return completely to factory stock.</p>
+        </div>
+
+        <div id="prepSteps" class="prep-steps">
+          <div class="prep-step" data-svc="drive">
+            <span class="prep-num">01</span>
+            <strong>Drive → Single Shot</strong>
+            <span>Top-left dial to S, then power off.</span>
+          </div>
+          <div class="prep-step" data-svc="combo">
+            <span class="prep-num">02</span>
+            <strong>Playback + AF ON</strong>
+            <span>Hold both while switching power on.</span>
+          </div>
+          <div class="prep-step" data-svc="usb">
+            <span class="prep-num">03</span>
+            <strong>Plug USB-C</strong>
+            <span>Close Lumix Tether &amp; connect below.</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnConnect" class="btn-primary" type="button">Connect camera</button>
+          <button id="btnCompat" class="btn-secondary" type="button">Check compatibility</button>
+          <button id="btnTogglePrep" class="btn-ghost" type="button">Hide steps</button>
+        </div>
+        <div id="connectHint" class="hint-box hidden"></div>
+      </div>
+    </section>
+
+    <div class="console-grid">
+      <!-- Left Column: Presets and Single-Screen Settings -->
+      <div class="left-col">
+        <!-- Quick Presets -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Quick Profiles</h2>
+              <p class="panel-note">1-click presets saved locally in your browser so you can re-apply fast after battery swaps.</p>
+            </div>
+            <button id="btnSavePreset" class="btn-ghost" type="button">+ Save current</button>
+          </div>
+          <div id="presetStrip" class="preset-strip"></div>
+        </section>
+
+        <!-- Base & Open Gate -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Base Region &amp; 6K Open Gate</h2>
+              <p class="panel-note">Full 3:2 sensor readout with in-camera oversampling. 1.65x &amp; 1.25x de-squeeze and unlimited rec time included.</p>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Region</span>
+              <span class="field-meta">NTSC 59.94Hz / PAL 50Hz</span>
+            </div>
+            <div class="seg-row">
+              <button id="btnRegionNtsc" class="seg-btn active" type="button">
+                <strong>NTSC (59.94Hz)</strong>
+                <span>23.98p / 24.00p + ALL-I</span>
+              </button>
+              <button id="btnRegionPal" class="seg-btn" type="button">
+                <strong>PAL (50.00Hz)</strong>
+                <span>25.00p Open Gate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-block" id="blockOgFps">
+            <div class="field-label">
+              <span>6K Open Gate Frame Rate</span>
+            </div>
+            <div class="seg-row">
+              <button id="btnOg2398" class="seg-btn" type="button">
+                <strong>23.98p</strong>
+                <span>Standard NTSC cinema</span>
+              </button>
+              <button id="btnOg2400" class="seg-btn active" type="button">
+                <strong>24.00p</strong>
+                <span>True 24p (26.5 ms readout)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Image Texture (Noise Reduction &amp; Sharpening)</span>
+            </div>
+            <div class="seg-row">
+              <button id="btnLookStd" class="seg-btn active" type="button">
+                <strong>Standard</strong>
+                <span>Stock Panasonic processing</span>
+              </button>
+              <button id="btnLookNr0" class="seg-btn" type="button">
+                <strong>0% NR &amp; Sharpening</strong>
+                <span>Disables V-Log NR + 3D temporal NR</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Open Gate Resolution</span>
+              <span id="ogDensityMeta" class="field-meta">5952x3968 · 1.0x data/px</span>
+            </div>
+            <div class="res-grid">
+              <button id="btnRes6k" class="res-btn active" type="button"><strong>6K</strong><span>5952x3968</span></button>
+              <button id="btnRes46k" class="res-btn" type="button"><strong>4.6K</strong><span>4608x3072</span></button>
+              <button id="btnRes42k" class="res-btn" type="button"><strong>4.2K</strong><span>4224x2816</span></button>
+              <button id="btnRes384k" class="res-btn" type="button"><strong>3.84K</strong><span>3840x2560</span></button>
+              <button id="btnRes288k" class="res-btn" type="button"><strong>2.88K</strong><span>2880x1920</span></button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Open Gate Bitrate (HEVC 10-bit 4:2:0)</span>
+            </div>
+            <div class="pill-bar">
+              <button id="ogBr200" class="pill active" type="button">200M</button>
+              <button id="ogBr150" class="pill" type="button">150M</button>
+              <button id="ogBr100" class="pill" type="button">100M</button>
+              <button id="ogBr72" class="pill" type="button">72M</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CinemaScope & High-FPS Open Gate -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">CinemaScope &amp; 3K Open Gate Modes</h2>
+              <p class="panel-note">Toggle extra recording slots directly on one screen.</p>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <!-- CinemaScope 24p/25p -->
+            <div class="toggle-card">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong id="sc24Title">CinemaScope 24p</strong>
+                  <span id="sc24Summary">Full width · CS6K · 24.00p · 200M</span>
+                </div>
+                <button id="btnToggleScope24" class="switch on" type="button" aria-label="Toggle CinemaScope 24p"></button>
+              </div>
+              <div id="bodyScope24" class="toggle-drawer">
+                <div id="sc24FpsRow" class="drawer-row">
+                  <span class="drawer-lbl">Frame rate</span>
+                  <div class="pill-bar">
+                    <button id="sc24_2398" class="pill" type="button">23.98p</button>
+                    <button id="sc24_2400" class="pill active" type="button">24.00p</button>
+                  </div>
+                </div>
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Size (<span id="sc24Dim">5952x2432</span>)</span>
+                  <div class="pill-bar">
+                    <button id="scRes6k" class="pill active" type="button">CS6K</button>
+                    <button id="scRes4k" class="pill" type="button">CS4K</button>
+                    <button id="scResUhd" class="pill" type="button">CS3.8K</button>
+                    <button id="scRes288k" class="pill" type="button">CS3K</button>
+                  </div>
+                </div>
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Bitrate</span>
+                  <div class="pill-bar">
+                    <button id="sc24Br200" class="pill active" type="button">200M</button>
+                    <button id="sc24Br150" class="pill" type="button">150M</button>
+                    <button id="sc24Br100" class="pill" type="button">100M</button>
+                    <button id="sc24Br72" class="pill" type="button">72M</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CinemaScope 48p/50p -->
+            <div class="toggle-card">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong id="sc48Title">CinemaScope C4K 48.00p</strong>
+                  <span id="sc48Summary">4096x1664 · Full width</span>
+                </div>
+                <button id="btnToggleScope48" class="switch" type="button" aria-label="Toggle CinemaScope high frame rate"></button>
+              </div>
+              <div id="bodyScope48" class="toggle-drawer hidden">
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Bitrate</span>
+                  <div class="pill-bar">
+                    <button id="sc48Br200" class="pill active" type="button">200M</button>
+                    <button id="sc48Br150" class="pill" type="button">150M</button>
+                    <button id="sc48Br100" class="pill" type="button">100M</button>
+                    <button id="sc48Br72" class="pill" type="button">72M</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3K Open Gate 24p/25p -->
+            <div class="toggle-card">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong id="og24Title">3K Open Gate 24.00p</strong>
+                  <span id="og24Summary">2880x1920 · 3:2 · Fast readout (15.5 ms)</span>
+                </div>
+                <button id="btnToggleOg24" class="switch" type="button" aria-label="Toggle 3K Open Gate 24p"></button>
+              </div>
+              <div id="bodyOg24" class="toggle-drawer hidden">
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Bitrate</span>
+                  <div class="pill-bar">
+                    <button id="og24Br200" class="pill active" type="button">200M</button>
+                    <button id="og24Br150" class="pill" type="button">150M</button>
+                    <button id="og24Br100" class="pill" type="button">100M</button>
+                    <button id="og24Br72" class="pill" type="button">72M</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3K Open Gate 48p/50p/60p -->
+            <div class="toggle-card">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong id="og48Title">3K Open Gate 48p / 60p</strong>
+                  <span id="og48Summary">2880x1920 · 3:2 · Full width</span>
+                </div>
+                <button id="btnToggleOg48" class="switch" type="button" aria-label="Toggle 3K Open Gate high frame rate"></button>
+              </div>
+              <div id="bodyOg48" class="toggle-drawer hidden">
+                <div id="og48FpsRow" class="drawer-row">
+                  <span class="drawer-lbl">Frame rates</span>
+                  <div class="pill-bar">
+                    <button id="og48Fps48" class="pill" type="button">48.00p</button>
+                    <button id="og48Fps60" class="pill" type="button">59.94p</button>
+                    <button id="og48FpsBoth" class="pill active" type="button">Both</button>
+                  </div>
+                </div>
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Bitrate</span>
+                  <div class="pill-bar">
+                    <button id="og48Br200" class="pill active" type="button">200M</button>
+                    <button id="og48Br150" class="pill" type="button">150M</button>
+                    <button id="og48Br100" class="pill" type="button">100M</button>
+                    <button id="og48Br72" class="pill" type="button">72M</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Super35 4K 48p -->
+            <div class="toggle-card" id="rowS35_48">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>Super35 4K UHD 48.00p</strong>
+                  <span id="s35_48Summary">3840x2160 · APS-C · 16:9</span>
+                </div>
+                <button id="btnToggleS35_48" class="switch" type="button" aria-label="Toggle Super35 4K 48p"></button>
+              </div>
+              <div id="bodyS35_48" class="toggle-drawer hidden">
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Bitrate</span>
+                  <div class="pill-bar">
+                    <button id="s35Br200" class="pill active" type="button">200M</button>
+                    <button id="s35Br150" class="pill" type="button">150M</button>
+                    <button id="s35Br100" class="pill" type="button">100M</button>
+                    <button id="s35Br72" class="pill" type="button">72M</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Extras & ALL-I -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">True 24p, ALL-I &amp; Output Options</h2>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <div class="toggle-card" id="rowTrue24_c4k">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>C4K 24.00p (10-bit 4:2:2)</strong>
+                  <span>4096x2160 · 150M LongGOP</span>
+                </div>
+                <button id="btnToggleTrue24_c4k" class="switch on" type="button" aria-label="Toggle C4K 24p"></button>
+              </div>
+            </div>
+
+            <div class="toggle-card" id="rowTrue24_4k">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>4K UHD 24.00p (10-bit 4:2:2)</strong>
+                  <span>3840x2160 · 150M LongGOP</span>
+                </div>
+                <button id="btnToggleTrue24_4k" class="switch on" type="button" aria-label="Toggle 4K UHD 24p"></button>
+              </div>
+            </div>
+
+            <div class="toggle-card" id="rowAna4kLg">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>4K 4:3 Anamorphic 24.00p (10-bit 4:2:2)</strong>
+                  <span>3328x2496 · 150M LongGOP</span>
+                </div>
+                <button id="btnToggleAna4kLg" class="switch" type="button" aria-label="Toggle 4K Anamorphic 24p"></button>
+              </div>
+            </div>
+
+            <div class="toggle-card" id="rowAllI">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>ALL-I Recording (400M / 200M)</strong>
+                  <span id="allISummary">Requires V60/V90 SD cards for 400M</span>
+                </div>
+                <button id="btnToggleAllI" class="switch" type="button" aria-label="Toggle ALL-I recording"></button>
+              </div>
+              <div id="bodyAllI" class="toggle-drawer hidden">
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Formats</span>
+                  <div class="pill-bar">
+                    <button id="alliFmtC4k" class="pill active" type="button">C4K</button>
+                    <button id="alliFmt4k" class="pill active" type="button">4K UHD</button>
+                    <button id="alliFmt4ka" class="pill active" type="button">4K 4:3</button>
+                    <button id="alliFmtFhd" class="pill active" type="button">1080p</button>
+                  </div>
+                </div>
+                <div class="drawer-row">
+                  <span class="drawer-lbl">Frame rates</span>
+                  <div class="pill-bar">
+                    <button id="alliRate2400" class="pill active" type="button">24.00p</button>
+                    <button id="alliRate24" class="pill" type="button">23.98p &amp; 24p</button>
+                    <button id="alliRateAll" class="pill" type="button">All rates</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="toggle-card">
+              <div class="toggle-head">
+                <div class="toggle-info">
+                  <strong>Force 1080p HDMI Output</strong>
+                  <span>Locks external monitor output to 1080p</span>
+                </div>
+                <button id="btnToggleHdmi" class="switch" type="button" aria-label="Toggle Force 1080p HDMI"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- False Color in Temporary Mode -->
+        <section class="panel" id="panelFalseColor">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">False Color in Temporary Mode (Zero Flash)</h2>
+              <p class="panel-note">Uses Panasonic’s built-in V-Log View Assist with <code>VLOG_FC.VLT</code> on your SD card—works cleanly on stock &amp; Temporary Mode.</p>
+            </div>
+            <button id="btnPreviewFc" class="btn-ghost" type="button">Preview on LCD</button>
+          </div>
+
+          <div class="prep-steps" style="margin-bottom: 14px;">
+            <div class="prep-step">
+              <span class="prep-num">01</span>
+              <strong>Copy VLOG_FC.VLT</strong>
+              <span>Download pack below and copy <code>VLOG_FC.VLT</code> to SD root (skip <code>S5U.BIN</code> / <code>S5PLUG</code>).</span>
+            </div>
+            <div class="prep-step">
+              <span class="prep-num">02</span>
+              <strong>Load to SET4</strong>
+              <span>Menu → V-Log View Assist → Read LUT File → <code>VLOG_FC.VLT</code> → SET4.</span>
+            </div>
+            <div class="prep-step">
+              <span class="prep-num">03</span>
+              <strong>Toggle via Fn</strong>
+              <span>Map LUT Select to an Fn button to flip between <code>Vlog_709</code> and <code>SET4</code>.</span>
+            </div>
+          </div>
+
+          <div class="fc-key-row">
+            <span class="fc-swatch-item"><span class="fc-swatch" style="background:#5a2ca0;"></span>Shadows</span>
+            <span class="fc-swatch-item"><span class="fc-swatch" style="background:#2fa84f;"></span>18% Gray</span>
+            <span class="fc-swatch-item"><span class="fc-swatch" style="background:#e67ea3;"></span>Skin Tones</span>
+            <span class="fc-swatch-item"><span class="fc-swatch" style="background:#e8c538;"></span>Highlights</span>
+            <span class="fc-swatch-item"><span class="fc-swatch" style="background:#d62b2b;"></span>Clipping</span>
+          </div>
+
+          <div class="btn-row" style="margin-top: 14px;">
+            <a class="btn-secondary fc-link-btn" href="https://github.com/rileydeacon/s5-unlocker/releases/download/v2.6/S5_Plugins_v2.6.zip" target="_blank" rel="noopener">Download S5_Plugins_v2.6.zip (includes VLOG_FC.VLT)</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Summary, Apply / Verify / Restore, and Log -->
+      <aside class="right-col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Active Configuration</h2>
+              <p class="panel-note">Staged in volatile RAM only.</p>
+            </div>
+          </div>
+
+          <ul id="summaryList" class="summary-list"></ul>
+
+          <div id="actionIdle" style="margin-top: 16px;">
+            <button id="btnApplyRam" class="btn-primary btn-block" type="button" disabled>Apply Temporary Unlock</button>
+            <div id="ramProgWrap" class="prog-wrap hidden">
+              <div id="ramProgBar" class="prog-bar"></div>
+            </div>
+            <div id="actionHint" class="hint-box hidden"></div>
+          </div>
+
+          <div id="commitBox" class="commit-card hidden">
+            <h4 id="commitTitle">Step 1 of 2 — Trigger on camera</h4>
+            <p id="commitDesc">On your camera, open <strong>Menu → Video → Rec Quality</strong> once (you don't need to pick a mode yet). Keep USB-C plugged in, then click Finish.</p>
+            <div class="btn-row">
+              <button id="btnVerify" class="btn-primary" type="button">Finish &amp; Verify</button>
+              <button id="btnCancelCommit" class="btn-secondary" type="button">Cancel</button>
+            </div>
+            <div id="commitHint" class="hint-box hidden"></div>
+          </div>
+
+          <div id="armedBox" class="hidden" style="margin-top: 16px;">
+            <div class="hint-box safe" style="margin-top: 0; margin-bottom: 12px;">
+              <strong>Temporary unlock active.</strong> Unplug USB-C and shoot, or restore stock RAM below. Removing the battery for 5 seconds also resets to stock.
+            </div>
+            <div class="btn-row">
+              <button id="btnRestoreRam" class="btn-secondary" type="button">Restore Stock RAM</button>
+              <button id="btnForceRestoreRam" class="btn-danger hidden" type="button">Restore anyway</button>
+            </div>
+            <div id="armedHint" class="hint-box hidden"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <details id="logDetails" class="log-details">
+            <summary>USB &amp; Patch Activity Log</summary>
+            <pre id="logBox" class="log-box">Ready (RAM-only mode; flash writes disabled).</pre>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="pb2-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
